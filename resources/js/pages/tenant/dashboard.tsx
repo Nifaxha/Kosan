@@ -1,4 +1,7 @@
-import { ContractStatusBadge } from "@/components/kos/status-badge";
+import {
+    ContractStatusBadge,
+    InvoiceStatusBadge,
+} from "@/components/kos/status-badge";
 import TenantLayout from "@/layouts/tenant-layout";
 import { formatRupiah, formatTanggalId } from "@/lib/format";
 import { Head, Link, usePage } from "@inertiajs/react";
@@ -15,14 +18,26 @@ interface ContractSummary {
     room: { code: string; name: string };
 }
 
+interface InvoiceSummary {
+    id: number;
+    invoice_number: string;
+    period_label: string;
+    due_date: string;
+    total_amount: number;
+    status: string;
+    status_label: string;
+}
+
 interface Props {
     activeContract: ContractSummary | null;
     pendingContract: ContractSummary | null;
+    nextInvoice: InvoiceSummary | null;
 }
 
 export default function TenantDashboard({
     activeContract,
     pendingContract,
+    nextInvoice,
 }: Props) {
     const { auth } = usePage<{ auth: { user: { name: string } } }>().props;
 
@@ -41,15 +56,45 @@ export default function TenantDashboard({
                             {pendingContract.room.name} (
                             {pendingContract.room.code})
                         </h2>
-                        <p className="mt-1 text-sm text-slate-700">
-                            Silakan baca perjanjian sewa dan bubuhkan tanda
-                            tangan digital Anda.
-                        </p>
                         <Link
                             href={`/penyewa/kontrak/${pendingContract.id}`}
                             className="mt-3 inline-flex rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                         >
                             Baca &amp; Tanda Tangani →
+                        </Link>
+                    </div>
+                )}
+
+                {nextInvoice && (
+                    <div
+                        className={`rounded-2xl border p-4 ${
+                            nextInvoice.status === "overdue"
+                                ? "border-rose-300 bg-rose-50"
+                                : "border-sky-200 bg-sky-50"
+                        }`}
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold tracking-wide text-slate-700 uppercase">
+                                Tagihan Berjalan
+                            </span>
+                            <InvoiceStatusBadge
+                                status={nextInvoice.status}
+                                label={nextInvoice.status_label}
+                            />
+                        </div>
+                        <h2 className="mt-1 text-lg font-bold text-slate-900">
+                            {formatRupiah(nextInvoice.total_amount)} —{" "}
+                            {nextInvoice.period_label}
+                        </h2>
+                        <p className="text-xs text-slate-600">
+                            {nextInvoice.invoice_number} · Jatuh tempo{" "}
+                            {formatTanggalId(nextInvoice.due_date)}
+                        </p>
+                        <Link
+                            href={`/penyewa/tagihan/${nextInvoice.id}`}
+                            className="mt-3 inline-flex rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                        >
+                            Bayar via QRIS →
                         </Link>
                     </div>
                 )}
@@ -99,12 +144,6 @@ export default function TenantDashboard({
                                 </dd>
                             </div>
                         </dl>
-                        <Link
-                            href={`/penyewa/kontrak/${activeContract.id}`}
-                            className="mt-4 inline-flex text-sm font-semibold text-sky-700 hover:underline"
-                        >
-                            Lihat Detail &amp; PDF Kontrak →
-                        </Link>
                     </div>
                 ) : (
                     !pendingContract && (
@@ -114,27 +153,38 @@ export default function TenantDashboard({
                     )
                 )}
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-3 gap-3">
+                    <Link
+                        href="/penyewa/tagihan"
+                        className="rounded-2xl border border-slate-200 bg-white p-4 hover:border-slate-400"
+                    >
+                        <h3 className="text-sm font-bold text-slate-900">
+                            Tagihan
+                        </h3>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                            QRIS &amp; kuitansi
+                        </p>
+                    </Link>
                     <Link
                         href="/penyewa/kontrak"
                         className="rounded-2xl border border-slate-200 bg-white p-4 hover:border-slate-400"
                     >
-                        <h3 className="font-bold text-slate-900">
-                            Kontrak Saya
+                        <h3 className="text-sm font-bold text-slate-900">
+                            Kontrak
                         </h3>
-                        <p className="mt-1 text-xs text-slate-500">
-                            Arsip &amp; unduh PDF
+                        <p className="mt-0.5 text-xs text-slate-500">
+                            Arsip PDF
                         </p>
                     </Link>
                     <Link
                         href="/penyewa/profil"
                         className="rounded-2xl border border-slate-200 bg-white p-4 hover:border-slate-400"
                     >
-                        <h3 className="font-bold text-slate-900">
-                            Profil &amp; KTP
+                        <h3 className="text-sm font-bold text-slate-900">
+                            Profil
                         </h3>
-                        <p className="mt-1 text-xs text-slate-500">
-                            Data diri &amp; kontak darurat
+                        <p className="mt-0.5 text-xs text-slate-500">
+                            Data &amp; KTP
                         </p>
                     </Link>
                 </div>

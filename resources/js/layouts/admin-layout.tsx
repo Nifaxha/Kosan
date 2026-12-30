@@ -13,6 +13,7 @@ const navItems = [
     { href: "/admin/survei", label: "Survei" },
     { href: "/admin/penyewa", label: "Penyewa" },
     { href: "/admin/kontrak", label: "Kontrak" },
+    { href: "/admin/tagihan", label: "Tagihan" },
     { href: "/", label: "Lihat Publik" },
 ];
 

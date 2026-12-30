@@ -1,4 +1,5 @@
 import AdminLayout from "@/layouts/admin-layout";
+import { formatRupiah } from "@/lib/format";
 import { Head, Link } from "@inertiajs/react";
 
 interface Props {
@@ -11,6 +12,9 @@ interface Props {
         active_tenants: number;
         pending_contracts: number;
         expiring_contracts: number;
+        unpaid_invoices: number;
+        overdue_invoices: number;
+        paid_this_month: number;
     };
 }
 
@@ -18,43 +22,43 @@ export default function AdminDashboard({ summary }: Props) {
     const cards = [
         {
             label: "Total Kamar",
-            value: summary.total_rooms,
+            value: String(summary.total_rooms),
             color: "text-slate-900",
         },
         {
             label: "Kosong",
-            value: summary.available_rooms,
+            value: String(summary.available_rooms),
             color: "text-emerald-700",
         },
         {
             label: "Dipesan",
-            value: summary.booked_rooms,
+            value: String(summary.booked_rooms),
             color: "text-amber-700",
         },
         {
             label: "Terisi",
-            value: summary.occupied_rooms,
+            value: String(summary.occupied_rooms),
             color: "text-rose-700",
         },
         {
             label: "Survei Menunggu",
-            value: summary.pending_surveys,
+            value: String(summary.pending_surveys),
             color: "text-sky-700",
         },
         {
-            label: "Penyewa Aktif",
-            value: summary.active_tenants,
-            color: "text-slate-900",
-        },
-        {
-            label: "Menunggu TTD",
-            value: summary.pending_contracts,
+            label: "Tagihan Belum Lunas",
+            value: String(summary.unpaid_invoices),
             color: "text-amber-700",
         },
         {
-            label: "Habis ≤ 30 Hari",
-            value: summary.expiring_contracts,
+            label: "Tagihan Terlambat",
+            value: String(summary.overdue_invoices),
             color: "text-rose-700",
+        },
+        {
+            label: "Pemasukan Bulan Ini",
+            value: formatRupiah(summary.paid_this_month),
+            color: "text-emerald-700",
         },
     ];
 
@@ -71,7 +75,9 @@ export default function AdminDashboard({ summary }: Props) {
                         <p className="text-xs font-medium text-slate-500">
                             {card.label}
                         </p>
-                        <p className={`mt-1 text-2xl font-bold ${card.color}`}>
+                        <p
+                            className={`mt-1 text-xl font-bold sm:text-2xl ${card.color}`}
+                        >
                             {card.value}
                         </p>
                     </div>
@@ -80,12 +86,24 @@ export default function AdminDashboard({ summary }: Props) {
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Link
-                    href="/admin/kamar"
+                    href="/admin/tagihan"
                     className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400"
                 >
-                    <h2 className="font-bold text-slate-900">Kelola Kamar</h2>
+                    <h2 className="font-bold text-slate-900">
+                        Tagihan &amp; Pembayaran
+                    </h2>
                     <p className="mt-1 text-sm text-slate-600">
-                        Unit kamar, foto, fasilitas, dan status.
+                        Generate bulanan, QRIS, catat tunai &amp; kuitansi.
+                    </p>
+                </Link>
+                <Link
+                    href="/admin/kontrak"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400"
+                >
+                    <h2 className="font-bold text-slate-900">Kontrak Sewa</h2>
+                    <p className="mt-1 text-sm text-slate-600">
+                        {summary.pending_contracts} menunggu TTD ·{" "}
+                        {summary.expiring_contracts} habis ≤ 30 hari.
                     </p>
                 </Link>
                 <Link
@@ -103,16 +121,8 @@ export default function AdminDashboard({ summary }: Props) {
                 >
                     <h2 className="font-bold text-slate-900">Data Penyewa</h2>
                     <p className="mt-1 text-sm text-slate-600">
-                        Akun login WA penyewa &amp; foto KTP privat.
-                    </p>
-                </Link>
-                <Link
-                    href="/admin/kontrak"
-                    className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-slate-400"
-                >
-                    <h2 className="font-bold text-slate-900">Kontrak Sewa</h2>
-                    <p className="mt-1 text-sm text-slate-600">
-                        Buat kontrak otomatis, pantau TTD &amp; PDF final.
+                        {summary.active_tenants} penyewa aktif &amp; arsip KTP
+                        privat.
                     </p>
                 </Link>
             </div>

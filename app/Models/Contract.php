@@ -125,4 +125,9 @@ class Contract extends Model
     {
         return $this->morphMany(NotificationLog::class, 'notifiable');
     }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }

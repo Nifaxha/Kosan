@@ -74,4 +74,9 @@ class User extends Authenticatable
     {
         return $this->role === UserRole::Tenant;
     }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class, 'tenant_id');
+    }
 }

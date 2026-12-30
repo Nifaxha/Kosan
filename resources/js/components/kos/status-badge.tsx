@@ -89,3 +89,52 @@ export function ContractStatusBadge({ status, label }: BadgeProps) {
         </span>
     );
 }
+
+const invoiceStyles: Record<string, string> = {
+    unpaid: "bg-amber-50 text-amber-700 ring-amber-200",
+    overdue: "bg-rose-50 text-rose-700 ring-rose-200",
+    paid: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    void: "bg-slate-100 text-slate-500 ring-slate-200",
+};
+
+const invoiceLabels: Record<string, string> = {
+    unpaid: "Belum Dibayar",
+    overdue: "Terlambat",
+    paid: "Lunas",
+    void: "Dibatalkan",
+};
+
+export function InvoiceStatusBadge({ status, label }: BadgeProps) {
+    return (
+        <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${
+                invoiceStyles[status] ??
+                "bg-slate-100 text-slate-700 ring-slate-200"
+            }`}
+        >
+            {label ?? invoiceLabels[status] ?? status}
+        </span>
+    );
+}
+
+const paymentStyles: Record<string, string> = {
+    pending: "bg-sky-50 text-sky-700 ring-sky-200",
+    settlement: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    expire: "bg-slate-100 text-slate-500 ring-slate-200",
+    cancel: "bg-rose-50 text-rose-600 ring-rose-200",
+    deny: "bg-rose-50 text-rose-700 ring-rose-200",
+    failure: "bg-rose-50 text-rose-700 ring-rose-200",
+};
+
+export function PaymentStatusBadge({ status, label }: BadgeProps) {
+    return (
+        <span
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
+                paymentStyles[status] ??
+                "bg-slate-100 text-slate-700 ring-slate-200"
+            }`}
+        >
+            {label ?? status}
+        </span>
+    );
+}

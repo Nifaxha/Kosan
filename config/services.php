@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'midtrans' => [
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+        'server_key' => (string) env('MIDTRANS_SERVER_KEY', ''),
+        'client_key' => (string) env('MIDTRANS_CLIENT_KEY', ''),
+        'signature_secret_key' => (string) env('MIDTRANS_SIGNATURE_SECRET_KEY', ''),
+        'previous_signature_secret_key' => (string) env('MIDTRANS_PREVIOUS_SIGNATURE_SECRET_KEY', ''),
+        'qris_acquirer' => (string) env('MIDTRANS_QRIS_ACQUIRER', 'gopay'),
+        'qris_expiry_minutes' => (int) env('MIDTRANS_QRIS_EXPIRY_MINUTES', 60),
+    ],
+
 ];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Tenant;
 
 use App\Enums\ContractStatus;
+use App\Enums\InvoiceStatus;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -28,9 +29,16 @@ class DashboardController extends Controller
             ->latest('id')
             ->first();
 
+        $nextInvoice = $user->invoices()
+            ->with('room:id,code,name')
+            ->whereIn('status', [InvoiceStatus::Overdue, InvoiceStatus::Unpaid])
+            ->orderBy('due_date')
+            ->first();
+
         return Inertia::render('tenant/dashboard', [
             'activeContract' => $activeContract,
             'pendingContract' => $pendingContract,
+            'nextInvoice' => $nextInvoice,
         ]);
     }
 }

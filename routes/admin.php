@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ContractController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\SurveyBookingController;
 use App\Http\Controllers\Admin\TenantController;
@@ -44,4 +45,14 @@ Route::middleware(['auth', 'role:admin'])
             ->names('contracts');
         Route::patch('kontrak/{contract}/kirim', [ContractController::class, 'send'])->name('contracts.send');
         Route::patch('kontrak/{contract}/akhiri', [ContractController::class, 'terminate'])->name('contracts.terminate');
+
+        Route::post('tagihan/generate', [InvoiceController::class, 'generate'])->name('invoices.generate');
+        Route::resource('tagihan', InvoiceController::class)
+            ->only(['index', 'create', 'store', 'show'])
+            ->parameters(['tagihan' => 'invoice'])
+            ->names('invoices');
+        Route::post('tagihan/{invoice}/bayar-tunai', [InvoiceController::class, 'markCashPaid'])->name('invoices.cash');
+        Route::post('tagihan/{invoice}/cek-qris', [InvoiceController::class, 'checkQris'])->name('invoices.check-qris');
+        Route::post('tagihan/{invoice}/ingatkan', [InvoiceController::class, 'remind'])->name('invoices.remind');
+        Route::patch('tagihan/{invoice}/batalkan', [InvoiceController::class, 'void'])->name('invoices.void');
     });

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Contract;
+use App\Models\Invoice;
 use App\Models\TenantProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -58,5 +59,23 @@ class PrivateFileController extends Controller
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, no-store, max-age=0',
         ]);
+    }
+
+    public function invoiceReceipt(Request $request, Invoice $invoice): StreamedResponse
+    {
+        Gate::authorize('downloadReceipt', $invoice);
+
+        $disk = Storage::disk('private');
+        $path = (string) $invoice->receipt_pdf_path;
+        abort_unless($disk->exists($path), 404);
+
+        $fileName = 'kuitansi-'.str_replace(['/', '\\', ' '], '-', (string) ($invoice->receipt_number ?? $invoice->invoice_number)).'.pdf';
+        $disposition = $request->boolean('download') ? 'attachment' : 'inline';
+
+        return $disk->response($path, $fileName, [
+            'Content-Type' => 'application/pdf',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store, max-age=0',
+        ], $disposition);
     }
 }
