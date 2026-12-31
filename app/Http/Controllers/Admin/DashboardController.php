@@ -49,6 +49,9 @@ class DashboardController extends Controller
                     ->whereYear('paid_at', $now->year)
                     ->whereMonth('paid_at', $now->month)
                     ->sum('total_amount'),
+                'open_tickets' => MaintenanceTicket::query()
+                    ->whereIn('status', [TicketStatus::Open, TicketStatus::InProgress])
+                    ->count(),
             ],
         ]);
     }

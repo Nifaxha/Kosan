@@ -14,6 +14,9 @@ const navItems = [
     { href: "/admin/penyewa", label: "Penyewa" },
     { href: "/admin/kontrak", label: "Kontrak" },
     { href: "/admin/tagihan", label: "Tagihan" },
+    { href: "/admin/keluhan", label: "Keluhan" },
+    { href: "/admin/notifikasi", label: "Log WA" },
+    { href: "/admin/pengaturan", label: "Pengaturan" },
     { href: "/", label: "Lihat Publik" },
 ];
 

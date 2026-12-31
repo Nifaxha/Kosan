@@ -26,11 +26,12 @@ Route::middleware('auth')
         Route::get('kontrak/{contract}/pdf', [\App\Http\Controllers\PrivateFileController::class, 'contractPdf'])->name('contracts.pdf');
         Route::get('kontrak/{contract}/tanda-tangan', [\App\Http\Controllers\PrivateFileController::class, 'contractSignature'])->name('contracts.signature');
         Route::get('tagihan/{invoice}/kuitansi', [\App\Http\Controllers\PrivateFileController::class, 'invoiceReceipt'])->name('invoices.receipt');
+        Route::get('keluhan/foto/{photo}', [\App\Http\Controllers\PrivateFileController::class, 'ticketPhoto'])->name('tickets.photo');
     });
 
 Route::post('webhooks/midtrans', \App\Http\Controllers\Webhook\MidtransWebhookController::class)
     ->name('webhooks.midtrans');
-    
+
 require __DIR__.'/tenant.php';
 require __DIR__.'/admin.php';
 

@@ -138,3 +138,62 @@ export function PaymentStatusBadge({ status, label }: BadgeProps) {
         </span>
     );
 }
+
+const ticketStatusStyles: Record<string, string> = {
+    open: "bg-sky-50 text-sky-700 ring-sky-200",
+    in_progress: "bg-amber-50 text-amber-700 ring-amber-200",
+    resolved: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    closed: "bg-slate-100 text-slate-600 ring-slate-200",
+};
+
+export function TicketStatusBadge({ status, label }: BadgeProps) {
+    return (
+        <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${
+                ticketStatusStyles[status] ??
+                "bg-slate-100 text-slate-700 ring-slate-200"
+            }`}
+        >
+            {label ?? status}
+        </span>
+    );
+}
+
+const ticketPriorityStyles: Record<string, string> = {
+    low: "bg-slate-100 text-slate-600 ring-slate-200",
+    medium: "bg-sky-50 text-sky-700 ring-sky-200",
+    high: "bg-orange-50 text-orange-700 ring-orange-200",
+    urgent: "bg-rose-50 text-rose-700 ring-rose-200",
+};
+
+export function TicketPriorityBadge({ status, label }: BadgeProps) {
+    return (
+        <span
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${
+                ticketPriorityStyles[status] ??
+                "bg-slate-100 text-slate-700 ring-slate-200"
+            }`}
+        >
+            {label ?? status}
+        </span>
+    );
+}
+
+const notificationStyles: Record<string, string> = {
+    sent: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    pending: "bg-amber-50 text-amber-700 ring-amber-200",
+    failed: "bg-rose-50 text-rose-700 ring-rose-200",
+};
+
+export function NotificationStatusBadge({ status, label }: BadgeProps) {
+    return (
+        <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${
+                notificationStyles[status] ??
+                "bg-slate-100 text-slate-700 ring-slate-200"
+            }`}
+        >
+            {label ?? status}
+        </span>
+    );
+}

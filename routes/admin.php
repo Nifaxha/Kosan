@@ -7,6 +7,9 @@ use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\SurveyBookingController;
 use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\MaintenanceTicketController;
+use App\Http\Controllers\Admin\NotificationLogController;
+use App\Http\Controllers\Admin\SettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:admin'])
@@ -55,4 +58,13 @@ Route::middleware(['auth', 'role:admin'])
         Route::post('tagihan/{invoice}/cek-qris', [InvoiceController::class, 'checkQris'])->name('invoices.check-qris');
         Route::post('tagihan/{invoice}/ingatkan', [InvoiceController::class, 'remind'])->name('invoices.remind');
         Route::patch('tagihan/{invoice}/batalkan', [InvoiceController::class, 'void'])->name('invoices.void');
+
+        Route::get('keluhan', [MaintenanceTicketController::class, 'index'])->name('tickets.index');
+        Route::get('keluhan/{ticket}', [MaintenanceTicketController::class, 'show'])->name('tickets.show');
+        Route::patch('keluhan/{ticket}', [MaintenanceTicketController::class, 'update'])->name('tickets.update');
+
+        Route::get('notifikasi', [NotificationLogController::class, 'index'])->name('notifications.index');
+
+        Route::get('pengaturan', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('pengaturan', [SettingController::class, 'update'])->name('settings.update');
     });

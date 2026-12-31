@@ -9,6 +9,7 @@ interface SharedProps {
 const navItems = [
     { href: "/penyewa", label: "Beranda" },
     { href: "/penyewa/tagihan", label: "Tagihan" },
+    { href: "/penyewa/keluhan", label: "Keluhan" },
     { href: "/penyewa/kontrak", label: "Kontrak" },
     { href: "/penyewa/profil", label: "Profil" },
 ];

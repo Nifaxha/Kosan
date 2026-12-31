@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Models\Contract;
 use App\Models\Invoice;
 use App\Models\TenantProfile;
+use App\Models\MaintenanceTicketPhoto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -77,5 +78,20 @@ class PrivateFileController extends Controller
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, no-store, max-age=0',
         ], $disposition);
+    }
+
+    public function ticketPhoto(MaintenanceTicketPhoto $photo): BinaryFileResponse
+    {
+        $photo->loadMissing('ticket');
+        Gate::authorize('view', $photo->ticket);
+
+        $disk = Storage::disk('private');
+        $path = (string) $photo->path;
+        abort_unless($path !== '' && $disk->exists($path), 404);
+
+        return response()->file($disk->path($path), [
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store, max-age=0',
+        ]);
     }
 }

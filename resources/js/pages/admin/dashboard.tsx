@@ -15,6 +15,7 @@ interface Props {
         unpaid_invoices: number;
         overdue_invoices: number;
         paid_this_month: number;
+        open_tickets: number;
     };
 }
 
@@ -59,6 +60,12 @@ export default function AdminDashboard({ summary }: Props) {
             label: "Pemasukan Bulan Ini",
             value: formatRupiah(summary.paid_this_month),
             color: "text-emerald-700",
+        },
+
+        {
+            label: "Keluhan Aktif",
+            value: String(summary.open_tickets),
+            color: "text-orange-700",
         },
     ];
 
